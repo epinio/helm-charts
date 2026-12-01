@@ -70,6 +70,10 @@ server:
   # Browser session cookie SameSite. Default (empty) is Lax. Set to "none" only when
   # Rancher-extension cross-origin credentialed cookie auth is required.
   sessionSameSite: ""
+  # Name of a pre-created Secret (key: privateKey) for session/JWT signing.
+  # When set, the chart does not create epinio-auth-keys (avoids Helm ownership conflict).
+  # Use this for GitOps / Fleet where `lookup` cannot persist the generated key.
+  authKeysExistingSecret: ""
   # The ingressClassName is used to select the ingress controller for apps.
   # If empty ingress.ingressClassName (see below) is used
   ingressClassName: ""

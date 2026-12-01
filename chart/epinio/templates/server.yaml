@@ -318,7 +318,7 @@ spec:
             - name: AUTH_TOKEN_PRIVATE_KEY
               valueFrom:
                 secretKeyRef:
-                  name: epinio-auth-keys
+                  name: {{ .Values.server.authKeysExistingSecret | default "epinio-auth-keys" }}
                   key: privateKey
             {{- /* Lax by default; set server.sessionSameSite=none for Rancher-extension cookie auth. */}}
             {{- if .Values.server.sessionSameSite }}
