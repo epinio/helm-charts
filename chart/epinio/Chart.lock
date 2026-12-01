@@ -7,12 +7,12 @@ dependencies:
   version: 4.56.0
 - name: reflector
   repository: https://emberstack.github.io/helm-charts
-  version: 10.0.58
+  version: 10.0.81
 - name: s3gw
   repository: https://s3gw-tech.github.io/s3gw-charts
   version: 0.14.0
 - name: cert-manager
   repository: https://charts.jetstack.io
   version: v1.19.3
-digest: sha256:403c143231cc41743e3049daac32625bbca46529e7dda1eaa2100662670a04cb
-generated: "2026-12-01T21:54:44.961773243Z"
+digest: sha256:551be3738979b7ebc144c4060ded6eb6d3558c38d569c49e039f1dc14d7a344b
+generated: "2026-12-01T21:54:46.253897696Z"
