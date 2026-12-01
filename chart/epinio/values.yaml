@@ -363,6 +363,18 @@ dex:
   # -- Local users. null keeps the default admin@epinio.io and
   # epinio@epinio.io Dex users and the matching Epinio API user Secret
   # for admin@epinio.io; [] (or a custom list) removes those defaults.
+  #
+  # Dex reads this only at startup. After changing it, run
+  # `kubectl -n <namespace> rollout restart deploy/dex`.
+  #
+  # A custom list user without an api.users entry gets the default role
+  # on first login, including admin@epinio.io. To keep a Dex user as an
+  # admin, add it to api.users with `roles: [admin]` and no password.
+  #
+  # Epinio saves a Secret for each new Dex user. Before setting this back
+  # to null, delete the Secret it saved for admin@epinio.io
+  # (user-admin@epinio.io, truncated to ruser-adminepinioio-<hash>), or
+  # the upgrade fails on ownership metadata.
   staticPasswords: null
   # -- Static clients added after Epinio's own (epinio-api, epinio-cli,
   # epinio-ui and, with a Rancher URL, rancher-dashboard).
