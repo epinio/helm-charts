@@ -1,4 +1,4 @@
-{{- /* Persistent RSA private key for epinio-server session + websocket JWTs (EPINIO-837).
+{{- /* Persistent RSA private key for epinio-server session + websocket JWTs.
      Generated once and reused across upgrades / replicas, same pattern as uiClientSecret.
      NOTE: `lookup` only works against a live cluster. `helm template` / Fleet dry-render
      regenerates a new key each time (drift). For GitOps, set server.authKeysExistingSecret
