@@ -375,6 +375,13 @@ dex:
   # to null, delete the Secret it saved for admin@epinio.io
   # (user-admin@epinio.io, truncated to ruser-adminepinioio-<hash>), or
   # the upgrade fails on ownership metadata.
+  # -- bcrypt hash of the password for Dex's default users admin@epinio.io and
+  # epinio@epinio.io. Used only when staticPasswords is null. The Epinio API
+  # user admin@epinio.io takes the same password, so both change together.
+  # The default is the hash of the public string "password". Replace it
+  # before exposing Epinio, and change it to a hash you generate with
+  # `htpasswd -BinC 10 admin`, keeping only the part after the colon.
+  staticPasswordHash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
   staticPasswords: null
   # -- Static clients added after Epinio's own (epinio-api, epinio-cli,
   # epinio-ui and, with a Rancher URL, rancher-dashboard).
