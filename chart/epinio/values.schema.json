@@ -82,6 +82,8 @@
             "port": {
               "type": "integer",
               "default": 0,
+              "minimum": 0,
+              "maximum": 65535,
               "description": "Metrics listen port. 0 disables the endpoint."
             }
           }

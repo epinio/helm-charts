@@ -233,6 +233,9 @@ subjects:
   name: {{ include "epinio.serviceAccountName" . }}
   namespace: {{ .Release.Namespace }}
 
+{{- /* Prometheus /metrics listener; 0 disables it. Shared by the
+     Deployment and the Service below. */}}
+{{- $metricsPort := .Values.server.metrics.port | default 0 | int }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -255,7 +258,6 @@ spec:
   {{- end }}
   template:
     metadata:
-      {{- $metricsPort := .Values.server.metrics.port | default 0 | int }}
       {{- if or (gt $metricsPort 0) .Values.podAnnotations }}
       annotations:
         {{- if gt $metricsPort 0 }}
@@ -306,7 +308,6 @@ spec:
       containers:
         - command: ["/epinio", "server"]
           name: epinio-server
-          {{- $metricsPort := .Values.server.metrics.port | default 0 | int }}
           args:
             - --port
             - "{{ .Values.service.containerPort | default 8030 }}"
@@ -372,7 +373,6 @@ spec:
           {{- end }}
           image: "{{ default .Values.image.epinio.registry (include "registry-url" .) }}{{ .Values.image.epinio.repository }}:{{ default .Chart.AppVersion .Values.image.epinio.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          {{- $metricsPort := .Values.server.metrics.port | default 0 | int }}
           ports:
             - name: http
               containerPort: {{ .Values.service.containerPort | default 8030 }}
@@ -456,7 +456,6 @@ spec:
       port: {{ .Values.service.port | default 80 }}
       protocol: TCP
       targetPort: {{ .Values.service.containerPort | default 8030 }}
-    {{- $metricsPort := .Values.server.metrics.port | default 0 | int }}
     {{- if gt $metricsPort 0 }}
     # In-cluster scrape only; Ingress does not expose this port.
     - name: metrics
