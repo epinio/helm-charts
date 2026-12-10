@@ -331,6 +331,19 @@ spec:
               value: "{{ .Values.server.traceLevel }}"
             - name: AUTH_TOKEN_DEFAULT_EXPIRY
               value: "{{ .Values.server.defaultTokenExpiry }}"
+            - name: AUTH_TOKEN_PRIVATE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.server.authKeysExistingSecret | default "epinio-auth-keys" }}
+                  key: privateKey
+            {{- /* Lax by default; set server.sessionSameSite=none for Rancher-extension cookie auth. */}}
+            {{- if .Values.server.sessionSameSite }}
+            - name: EPINIO_SESSION_SAMESITE
+              value: {{ .Values.server.sessionSameSite | quote }}
+            {{- end }}
+            {{- /* Always the server callback — do not reuse dex.ui.redirectURI (legacy only). */}}
+            - name: EPINIO_OIDC_REDIRECT_URI
+              value: {{ printf "https://%s/api/v1/auth/oidc/callback" (include "epinio-hostname" .) | quote }}
             - name: CHART_VERSION
               value: "{{ .Chart.Version }}"
             - name: DEFAULT_BUILDER_IMAGE
