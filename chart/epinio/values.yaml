@@ -142,6 +142,13 @@ server:
   #   memory: 128Mi
   replicaCount: 1
   # This section is for setting up autoscaling more information can be found here: https://kubernetes.io/docs/concepts/workloads/autoscaling/
+  #
+  # Basic-auth failure throttling and the user-list cache are in-memory per
+  # process. Keep a single replica (or treat maxReplicas as multiplying the
+  # effective auth-failure threshold across pods) unless those controls are
+  # moved to shared storage. Concurrent backoff sleeps are also capped in the
+  # server; above that cap delays may be skipped under flood to protect the
+  # process.
   autoscaling:
     enabled: false
     minReplicas: 1
