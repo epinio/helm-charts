@@ -512,6 +512,10 @@
         "manageConfigSecret": {
           "type": "boolean"
         },
+        "staticPasswordHash": {
+          "type": "string",
+          "minLength": 1
+        },
         "configSecret": {
           "type": "object",
           "properties": {
