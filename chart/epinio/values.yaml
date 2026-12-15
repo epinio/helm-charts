@@ -79,8 +79,12 @@ server:
 
   # Configure staging jobs performing builds and deployment
   stagingWorkloads:
-    # Name of the Service Account used by the staging job
-    serviceAccountName: "epinio-server"
+    # ServiceAccount used by staging Jobs. Default is a dedicated account with
+    # no RBAC bindings and automount disabled (see staging-serviceaccount.yaml).
+    # Do NOT set this to epinio-server: that account is cluster-admin and must
+    # not be available inside pods that run user-controlled build code.
+    # Override only with a purpose-built staging identity (for example IRSA).
+    serviceAccountName: "epinio-staging"
     # Time to live for finished staging jobs (and their logs)
     ttlSecondsAfterFinished: 3600
     # Keep the logs of the latest finished staging run of each app in S3, so they

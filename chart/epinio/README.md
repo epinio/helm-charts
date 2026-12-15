@@ -143,6 +143,9 @@ To disable and use only the default `user` and `blank` roles:
 Epinio uses staging workloads to build container images from source code.  As you can imagine, container builds can consume varying amounts of CPU, Memory, and Disk space depending on the application.  Because of this, it is important that these staging workloads can not only specify those resource amounts but also specify scheduling constraints so that your running applications can be protected from any buildtime resource consumption.  For example, you may configure your staging workloads to schedule to a particular node pool within your Kubernetes cluster that is dedicated to builds.
 
 These configurations can be set using the `server.stagingWorkloads` section of the `values.yaml` file with which you may configure the following details:
+- Identity
+    - `server.stagingWorkloads.serviceAccountName`
+        - ServiceAccount for staging Jobs. Defaults to `epinio-staging` (no RBAC, token automount disabled). Do not set this to `epinio-server`.
 - Resource Consumption
     - `server.stagingWorkloads.resources`
         - Provide Requests/Limits on CPU & Memory
@@ -200,7 +203,7 @@ server:
   # Configure staging jobs performing builds and deployment
   stagingWorkloads:
     # Name of the Service Account used by the staging job
-    serviceAccountName: "epinio-server"
+    serviceAccountName: "epinio-staging"
     resources:
       requests:
         cpu: "200m"

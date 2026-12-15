@@ -12,7 +12,11 @@ data:
   staging-values.json: |-
     {{- toJson . | nindent 4 }}
   {{- end }}
-  builder: "*"
+  # Concrete pattern for the chart default builder family (not "*").
+  # Freeform builder images are rejected by the API; this only routes scripts.
+  # Unmatched admin-registered builders still use this ConfigMap by name as
+  # the designated base scripts fallback.
+  builder: "{{ .Values.image.builder.repository }}:*"
   userID: "{{ .Values.image.builder.userid }}"
   groupID: "{{ .Values.image.builder.groupid }}"
   env: |-

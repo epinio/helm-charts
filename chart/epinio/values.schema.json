@@ -93,7 +93,7 @@
           "properties": {
             "serviceAccountName": {
               "type": "string",
-              "default": "epinio-server"
+              "default": "epinio-staging"
             },
             "ttlSecondsAfterFinished": {
               "type": "integer",
