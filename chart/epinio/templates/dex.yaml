@@ -62,12 +62,13 @@ stringData:
 {{- else }}
     staticPasswords:
     - email: "admin@epinio.io"
-      # bcrypt hash of the string "password": $(echo password | htpasswd -BinC 10 admin | cut -d: -f2)
-      hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+      # bcrypt hash from dex.staticPasswordHash in values.yaml. The default
+      # is the hash of the public string "password"; replace it.
+      hash: {{ required "dex.staticPasswordHash must be set" .Values.dex.staticPasswordHash | quote }}
       username: "admin"
       userID: "08a8684b-db88-4b73-90a9-3cd1661f5466"
     - email: "epinio@epinio.io"
-      hash: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+      hash: {{ required "dex.staticPasswordHash must be set" .Values.dex.staticPasswordHash | quote }}
       userID: "08a8684b-db88-4b73-90a9-3cd1661f5467"
 {{- end }}
 
@@ -129,7 +130,7 @@ metadata:
     epinio.io/roles: "admin"
 stringData:
   username: "admin@epinio.io"
-  password: "$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W"
+  password: {{ required "dex.staticPasswordHash must be set" .Values.dex.staticPasswordHash | quote }}
 {{- end }}
 
 ---
