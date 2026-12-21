@@ -232,3 +232,13 @@ server:
 ```
 
 Previously ENV variables were populated, but now a ConfigMap is populated instead and read at staging time.
+
+### Staging ServiceAccount and builder images
+
+Upgrade the Epinio server and this chart together. A chart-only upgrade leaves the staging pod able to run without the server-side token change. A server-only upgrade leaves the previous chart roles and the previous staging ServiceAccount in place.
+
+Staging Jobs use the `epinio-staging` ServiceAccount by default. That account has no RBAC bindings, and staging pods do not mount a ServiceAccount token. If release values still set `server.stagingWorkloads.serviceAccountName` to `epinio-server`, remove that override or point it at a dedicated staging identity.
+
+Buildpack staging accepts a builder image only when it matches a registered BuilderImage or the operator `DEFAULT_BUILDER_IMAGE`. An application that already stored an unregistered `spec.builderimage` fails on the next stage until it is staged again with a registered image, or an administrator registers the stored image. The stored image is not replaced with the default builder.
+
+Staging script ConfigMaps are chosen by a concrete `builder` glob, in ConfigMap name order. `builder: "*"` and an empty `builder` are ignored. A custom overlay that relied on `*` must use a concrete pattern, or staging fails with no matching scripts when the base ConfigMap is absent. The base ConfigMap pattern is `<image.builder.repository>:*`. With the default builder repository, that pattern matches the same default image family as the jammy overlay. Name order selects `epinio-stage-scripts` before `epinio-stage-scripts-jammy`. Those two ConfigMaps currently use the same user, group, and `CNB_PLATFORM_API` values.

@@ -45,7 +45,7 @@ data:
     gitconfig_read
     export_registries_read
     builderimage_read
- 
+
 ---
 apiVersion: v1
 kind: ConfigMap
