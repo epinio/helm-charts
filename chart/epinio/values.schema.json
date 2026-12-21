@@ -69,6 +69,14 @@
           "type": "string",
           "description": "Default expiry time for auth tokens (e.g. 30s, 60s, 2m). Use to mitigate clock drift."
         },
+        "sessionSameSite": {
+          "type": "string",
+          "description": "Browser session cookie SameSite. Empty defaults to Lax; set none for Rancher-extension cookie auth."
+        },
+        "authKeysExistingSecret": {
+          "type": "string",
+          "description": "Pre-created Secret name (key privateKey) for session JWTs. When set, chart skips creating epinio-auth-keys."
+        },
         "registryCertificateSecret": {
           "type": "string"
         },

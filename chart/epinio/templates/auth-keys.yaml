@@ -1,0 +1,25 @@
+{{- /* Persistent RSA private key for epinio-server session + websocket JWTs.
+     Generated once and reused across upgrades / replicas, same pattern as uiClientSecret.
+     NOTE: `lookup` only works against a live cluster. `helm template` / Fleet dry-render
+     regenerates a new key each time (drift). For GitOps, set server.authKeysExistingSecret
+     to a pre-created Secret name (key: privateKey) so this template is skipped.
+     Deleting the chart-managed Secret rotates the key and invalidates all sessions. */ -}}
+{{- if not .Values.server.authKeysExistingSecret }}
+{{- $authKeysSecretName := "epinio-auth-keys" -}}
+{{- $prev := (lookup "v1" "Secret" .Release.Namespace $authKeysSecretName).data | default dict -}}
+{{- $prevKey := (get $prev "privateKey") -}}
+{{- $privateKey := empty $prevKey | ternary (genPrivateKey "rsa") (b64dec $prevKey) -}}
+---
+apiVersion: v1
+kind: Secret
+type: Opaque
+metadata:
+  name: {{ $authKeysSecretName }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: epinio-server
+    app.kubernetes.io/component: auth
+stringData:
+  privateKey: |
+{{ $privateKey | indent 4 }}
+{{- end }}
