@@ -172,6 +172,7 @@ rules:
   - "metrics.k8s.io"
   resources:
   - pods
+  - nodes
   verbs:
   - list
 - apiGroups:
